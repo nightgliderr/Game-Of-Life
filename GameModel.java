@@ -17,17 +17,9 @@ public class GameModel
 
     public void seedPopulation()
     {
-        /*
-        game.board[4][4].setCurrentState(LIVE);  // row, column
-        game.board[4][5].setCurrentState(LIVE);  // seed initialization
-        game.board[4][6].setCurrentState(LIVE);
-        game.board[5][4].setCurrentState(LIVE);
-        game.board[5][5].setCurrentState(LIVE);
-        game.board[6][5].setCurrentState(LIVE);
-        game.board[6][6].setCurrentState(LIVE);
-        */
-        game.board[6][2].setCurrentState(LIVE);  // alternative pattern
-        game.board[6][3].setCurrentState(LIVE);  // a glider gun
+        //glider gun initialization pattern
+        game.board[6][2].setCurrentState(LIVE);  
+        game.board[6][3].setCurrentState(LIVE);  
         game.board[7][2].setCurrentState(LIVE);
         game.board[7][3].setCurrentState(LIVE);
         
@@ -76,14 +68,13 @@ public class GameModel
 
     public void setCell(int i, int j, boolean b) 
     {
-        game.board[j][i].setCurrentState(b ? LIVE : DEAD);  // swing game board is coord flipped
-                                            // LIVE is true; DEAD (empty) is false
+        game.board[j][i].setCurrentState(b ? LIVE : DEAD); // coord flipping for swing gameboard
     }
 
     public boolean getCell(int i, int j) 
     {
-        if (game.board[j][i].getCurrentState() == 1)  // swing game board is coord flipped
-            return true;                    // LIVE is true; DEAD (empty) is false
+        if (game.board[j][i].getCurrentState() == 1)  
+            return true;
         return false;
     }
 
